@@ -1,0 +1,63 @@
+input("Exercise_1")
+import string
+import keyword
+
+variable_name = input("variable_name:")
+is_valid = True
+
+
+if variable_name[0].isdigit():
+    is_valid = False
+elif any(char.isupper() for char in variable_name):
+    is_valid = False
+elif variable_name in keyword.kwlist:
+    is_valid = False
+elif "__" in variable_name:
+    is_valid = False
+
+
+else:
+
+    forbidden_chars = string.punctuation.replace("_", "") + " "
+
+    for char in variable_name:
+        if char in forbidden_chars:
+            is_valid = False
+            break
+print(is_valid)
+input("Exercise 2")
+num1 = float(input("enter the first number"))
+operator = input("make the action (+, -, *, /): ")
+num2 = float(input("enter the second number"))
+if operator == "+" :
+ result = num1 + num2
+ print("result", result)
+if operator == "-" :
+ result = num1 - num2
+ print( " result", result)
+if operator == "*" :
+ result = num1 * num2
+ print( "result", result)
+if operator == "/" :
+ if num2 != 0:
+  result = num1 / num2
+  print("result", result)
+ else:
+     print ("Error: Division by zero!")
+else:
+      print( "Unknown operator")
+user_choice = input("\nDo you want to continue? (y/yes): ").lower()
+if user_choice not in ['y', 'yes']:
+    should_continue = False
+    print("Goodbye!")
+input("Exercise 3")
+import string
+user_input = input("clean_string: ")
+clean_string = user_input.title()
+chars_to_remove = string.punctuation + " "
+table = str.maketrans('', '', chars_to_remove)
+hashtag = clean_string.translate(table)
+final_hashtag = "#" + hashtag
+if len(final_hashtag) > 140:
+    final_hashtag = final_hashtag[:140]
+print("final_hashtag")
